@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<div class="page-actions"><a href="/dispatcher">← Dispatch home</a></div>
+<p class="page-intro">Review delivery concerns raised by Senders.</p>
+<section class="card card-body dispatch-list-card">
+  <% if(!disputes.length){ %><p class="text-muted mb-0">No disputes yet.</p><% } %>
+  <% disputes.forEach(d=>{ %><a class="update-row" href="/dispatcher/disputes/<%= d.id %>"><span class="update-dot"></span><span><strong><%= d.tracking_no %> · <%= d.status==='OPEN'?'Needs review':'Resolved' %></strong><small><%= formatDate(d.opened_at) %></small><span><%= d.description %></span></span><span class="dispatch-row-action">Review →</span></a><% }) %>
+</section>
+<%- include('partials/foot') %>

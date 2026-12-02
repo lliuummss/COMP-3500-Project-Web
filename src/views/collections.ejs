@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<div class="page-actions"><a href="/admin">← Administration</a></div>
+<section class="card card-body dispatch-manage">
+  <% if(confirmed){ %><div class="alert alert-success" role="status">Collection confirmed. The pickup code cannot be used again.</div><% } %>
+  <h2 class="h5">Check pickup code</h2>
+  <p class="text-muted">Ask the recipient for the code shown on their tracking page. Confirm only after handing over the parcel.</p>
+  <form method="post" action="/admin/collections" class="dispatch-simple-form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Tracking number<input class="form-control" name="tracking_no" autocomplete="off" required></label>
+    <label>Pickup code<input class="form-control" name="pickup_code" maxlength="8" autocomplete="off" required></label>
+    <button class="btn btn-primary">Confirm collection</button>
+  </form>
+</section>
+<%- include('partials/foot') %>

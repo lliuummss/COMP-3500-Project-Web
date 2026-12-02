@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<div class="page-actions"><a href="/dispatcher/disputes">← Customer disputes</a></div>
+<section class="card card-body dispatch-manage">
+  <p class="small text-muted mb-1"><%= dispute.tracking_no %> · <%= formatDate(dispute.opened_at) %></p>
+  <h2 class="h5"><%= categoryLabels[dispute.category] %></h2>
+  <p><%= dispute.description %></p>
+  <div class="issue-summary"><strong>Delivery record</strong><span><%= dispute.point_name || 'Storage point not recorded' %> · <%= dispute.dropoff_district %></span><span>Receipt: <%= dispute.reference || 'Not recorded' %></span><small><%= formatDate(dispute.delivered_at) %></small></div>
+  <% if(dispute.status==='OPEN'){ %><form method="post" action="/dispatcher/disputes/<%= dispute.id %>/resolve" class="dispatch-simple-form"><input type="hidden" name="_csrf" value="<%= csrf %>"><label>Decision<select class="form-select" name="outcome" required><option value="">Select decision</option><option value="UPHELD">Issue confirmed</option><option value="NOT_UPHELD">Issue not confirmed</option></select></label><label>Response to Sender<textarea class="form-control" name="response" rows="4" maxlength="1000" required></textarea></label><p class="small text-muted mb-0">This records the decision. Compensation and refunds are reviewed separately.</p><button class="btn btn-primary">Send decision</button></form><% } else { %><div class="dispute-panel"><strong><%= dispute.outcome==='UPHELD'?'Issue confirmed':'Issue not confirmed' %></strong><p class="mb-0"><%= dispute.response %></p><small><%= formatDate(dispute.resolved_at) %></small></div><% } %>
+</section>
+<%- include('partials/foot') %>

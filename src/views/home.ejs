@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<p class="page-intro">Enter your tracking number and the last four digits of the recipient phone number.</p>
+<form method="post" action="/track" class="card card-body track-form mb-4"><input type="hidden" name="_csrf" value="<%= csrf %>"><div><label class="form-label" for="tracking_no">Tracking number</label><input class="form-control" id="tracking_no" name="tracking_no" value="<%= result?.tracking_no || '' %>" required></div><div><label class="form-label" for="last_four">Phone last four digits</label><input class="form-control" id="last_four" name="last_four" pattern="[0-9]{4}" maxlength="4" required></div><button class="btn btn-primary">Track parcel</button></form>
+<% if(result){ %>
+  <section class="card card-body tracking-result">
+    <div class="tracking-head"><div><span class="small text-muted">Tracking number <%= result.tracking_no %></span><h2 class="h4 mb-1"><%= result.collected_at?'Collected by recipient':result.status==='DELIVERED'?'Ready for collection':result.status.replaceAll('_',' ') %></h2><p class="mb-0 text-muted"><%= result.collected_at?'Collected at '+formatDate(result.collected_at):result.delivered_at?'Arrived at storage point '+formatDate(result.delivered_at):'Follow the latest parcel updates below.' %></p></div><span class="tracking-badge"><%= result.status %></span></div>
+    <% if(result.point){ %><div class="tracking-point"><strong><%= result.point.name %></strong><span><%= result.point.address %> · <%= result.point.district %></span><small>Opening hours: <%= result.point.opens_at %>–<%= result.point.closes_at %> (Hong Kong time)</small></div><% } %>
+    <% if(result.pickup_code){ %><div class="pickup-code"><div><span class="small">Show this code at the storage point</span><strong><%= result.pickup_code %></strong><span class="small">This code can be used once.</span></div></div><% } %>
+    <% if(result.notices.length){ %><h3 class="h6 mt-4">Updates for recipient</h3><div class="tracking-notices"><% result.notices.forEach(n=>{ %><div><strong><%= n.title %></strong><span><%= n.message %></span><small><%= formatDate(n.created_at) %></small></div><% }) %></div><% } %>
+    <h3 class="h6 mt-4">Parcel journey</h3><ol class="tracking-timeline"><% [...result.events].reverse().filter(e=>!e.event_type.startsWith('dispute.')).forEach(e=>{ %><li><strong><%= e.event_type==='collection.confirm'?'Collected by recipient':e.status.replaceAll('_',' ') %></strong><small><%= formatDate(e.created_at) %></small></li><% }) %></ol>
+  </section>
+<% } %>
+<%- include('partials/foot') %>

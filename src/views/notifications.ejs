@@ -1,0 +1,7 @@
+<%- include('partials/head') %>
+<div class="page-actions"><a href="/sender">← Your delivery hub</a></div>
+<section class="card card-body dispatch-list-card">
+  <% if(!notices.length){ %><p class="text-muted mb-0">No delivery updates yet.</p><% } %>
+  <% notices.forEach(n=>{ %><a class="update-row" href="/sender/orders/<%= n.order_id %>"><span class="update-dot"></span><span><strong><%= n.title %></strong><small><%= n.tracking_no %> · <%= formatDate(n.created_at) %></small><span><%= n.message %></span></span><span class="dispatch-row-action">View →</span></a><% }) %>
+</section>
+<%- include('partials/foot') %>

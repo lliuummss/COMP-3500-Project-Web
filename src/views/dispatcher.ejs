@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<p class="page-intro">Choose what you need to do with an order.</p>
+<div class="dispatch-hub">
+  <a class="card dispatch-hub-card" href="/dispatcher/assign">
+    <span class="dispatch-hub-count"><%= counts.assign %></span>
+    <h2>Assign orders</h2>
+    <p>Give a paid order its first Rider.</p>
+    <span class="dispatch-hub-link">View orders →</span>
+  </a>
+  <a class="card dispatch-hub-card" href="/dispatcher/reassign">
+    <span class="dispatch-hub-count"><%= counts.reassign %></span>
+    <h2>Change rider</h2>
+    <p>Move an active order to another Rider before pickup.</p>
+    <span class="dispatch-hub-link">View orders →</span>
+  </a>
+  <a class="card dispatch-hub-card" href="/dispatcher/issues">
+    <span class="dispatch-hub-count"><%= counts.issues %></span>
+    <h2>Pickup and delivery issues</h2>
+    <p>Review Rider reports and decide the next step.</p>
+    <span class="dispatch-hub-link">View issues →</span>
+  </a>
+  <a class="card dispatch-hub-card" href="/dispatcher/disputes">
+    <span class="dispatch-hub-count"><%= counts.disputes %></span>
+    <h2>Customer disputes</h2>
+    <p>Review issues sent after delivery.</p>
+    <span class="dispatch-hub-link">View disputes →</span>
+  </a>
+</div>
+<%- include('partials/foot') %>
